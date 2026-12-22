@@ -8,14 +8,33 @@
   "concord/replica.py"
  ],
  "isolated": "the trial workspace contained only a copy of harbor/environment/workspace plus TASK.md outside the app dir; the agent was instructed not to read deliveries/, clawhunt-mcp/ or reference/hidden material",
- "model": "DeepSeek V4.1 Flash (deepseek-v4.1-flash-agent, agent mode with file/shell tools)",
+ "model": "DeepSeek V4.1 Flash (provider: deepseek; model: deepseek-v4.1-flash-agent; DSH agent mode with file/shell tools)",
  "notes": [
   "TASK.md tier wording (speedup 9x/11x, scaling 4.9x) was noise-adjusted after the trial; gates (8x, 1.2 s, 5.0x), scope, rubric structure and all requirements were unchanged while the trial ran.",
   "The trial ran concurrently with other work on the same machine; timing numbers are wall-clock medians of 5 fresh candidate runs vs 3 oracle runs.",
   "The trial agent's local defect probes (4 hand-made mutants) are its own proxies, not the three hidden fault copies."
  ],
+ "raw_materials": [
+  "prompt.md (verbatim prompt)",
+  "report.md (verbatim closing report + harness notes)",
+  "submission/ (4 changed/added files)",
+  "trial.diff (unified diff vs starter)",
+  "submission_manifest.txt (sha256 of changed/added files)",
+  "verifier_result.json (raw rubric JSON)",
+  "verifier_summary.txt (one-line verdict)",
+  "reward_trial/rubric.json + reward_trial/reward.txt"
+ ],
  "starter": "C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\deliveries\\clawhunt-23262\\harbor\\environment\\workspace",
  "starter_drift": "none: protected starter files (SPEC/README/public tests/bench/pyproject/.gitignore) are byte-identical to the delivered starter",
+ "timeline": {
+  "budget_minutes": 22,
+  "first_edit_local": "2026-12-22 20:41:07 (+08:00)",
+  "last_edit_local": "2026-12-22 20:49:27 (+08:00)",
+  "launched_local": "2026-12-22 20:36 (+08:00)",
+  "report_received_local": "2026-12-22 ~20:52 (+08:00)",
+  "verifier_generated_at_utc": "2026-12-22T12:54:57Z",
+  "verifier_scored_local": "2026-12-22 20:54:57 (+08:00)"
+ },
  "trial": "ClawHunt #23262 CONCORD consensus-library optimisation",
  "verifier": "harbor/tests/verifier/run_verifier.py (same entry point as Harbor tests/test.sh)",
  "workspace": "C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\tmp\\trial-23262\\app"

@@ -4,12 +4,17 @@
 
 | 项 | 值 |
 | --- | --- |
-| 模型 | DeepSeek V4.1 Flash（`deepseek-v4.1-flash-agent`，带文件/终端工具的 agent 模式） |
-| 时间 / 预算 | 2026-12-22 约 20:37–20:50（约 13 分钟；预算 22 分钟） |
+| 模型 | DeepSeek V4.1 Flash（provider `deepseek`，model `deepseek-v4.1-flash-agent`，DSH agent 模式，带文件/终端工具） |
+| 时间 / 预算 | 2026-12-22 20:36–20:52（+08:00，约 16 分钟；预算 22 分钟）；首次编辑 20:41:07、最后编辑 20:49:27；verifier 判分 20:54:57（`verifier_result.json` 的 `generated_at=2026-12-22T12:54:57Z`） |
 | 隔离 | 独立工作区只有 starter 与题面（`tmp/trial-23262/app` + 外部 `TASK.md`）；未接触参考解、隐藏用例/verifier、缺陷副本或 golden |
 | 产物 | 修改 `concord/log.py`、`concord/replica.py`、`concord/cluster.py`；新增 `tests/test_optimized.py`（8 测试 / 130 断言 / 22.6 KB）；未改任何受保护文件；无临时文件残留 |
 | 模型自报 | `replication` 2400 seed 23062：starter 7.5247 s → 优化后中位 0.5464 s（**≈13.8×**）；scaling 600→2400：0.1393 s → 0.5685 s（**4.08×**）；failover/mixed 与 replication 的 `summary()`/`trace_digest` 与 starter 完全一致；公共 20 + 新增 8 = 28 passed；4 个自造本地缺陷 4/4 捕获 |
 | 题包 verifier 判分 | **100.00/100，`resolved=true`，`reward=1`**：正确性 35（公开 20/20；隐藏 18/18，7 次 InstallSnapshot、203 次 snapshot、241 次 ok 读、16 次读超时、13 次 not_ready；独立一致性检查全过）；性能 35（**12.72×**、0.607 s、规模比 **3.236×**，负载输出与 oracle 一致）；代码质量 10；测试质量 10（8 函数 / 130 断言 / 隐藏 3 缺陷 **3/3** 捕获）；修改范围 5；代码规范 5 |
+
+**原始材料**：提示原文 `evidence/model_trial/prompt.md`；模型原始收尾报告 `report.md`（逐字）；提交代码
+`submission/`（4 个文件）+ `trial.diff`；`verifier_result.json`（原始判分 JSON）+ `verifier_summary.txt`；
+`reward_trial/rubric.json` + `reward_trial/reward.txt`；`provenance.json`（模型标识、隔离、改动文件、时间线、
+备注）。
 
 **做法摘要**：`ReplicatedLog` 改为下标直算 + 基于单调 term 的 `bisect` 查找；leader 提交推进改为
 `{last_log_index} ∪ {match_index[peer]}` 的 quorum-th 大值，再做 current-term / snapshot 检查；

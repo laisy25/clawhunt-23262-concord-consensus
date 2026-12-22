@@ -38,6 +38,14 @@ def run_tests(workspace: Path) -> tuple[int, str]:
     return result["returncode"], result["output"]
 
 
+def summary_line(output: str) -> str:
+    """Return the pytest summary line, skipping deprecation warnings."""
+    for line in reversed(output.strip().splitlines()):
+        if ("passed" in line or "failed" in line) and "warnings.warn" not in line:
+            return line.strip()
+    return output.strip().splitlines()[-1] if output.strip() else ""
+
+
 def main() -> int:
     """Build the mutant workspaces, run the tests and write the evidence."""
     lines = ["CONCORD reference regression tests vs starter and injected semantic faults", ""]
@@ -47,8 +55,8 @@ def main() -> int:
         base = common.make_base_workspace(tmp / "base")
         (base / "tests" / "test_optimized.py").write_bytes(TEST_FILE.read_bytes())
         code, output = run_tests(base)
-        summary = " | ".join(output.strip().splitlines()[-2:])
-        lines.append(f"{'unmodified starter':32s} rc={code}  expected=PASS  -> {'PASS' if code == 0 else 'FAIL'}  {summary}")
+        summary = summary_line(output)
+        lines.append(f"{'unmodified starter':32s} rc={code}  expected=PASS  -> {'PASS' if code == 0 else 'FAIL'}  |  {summary}")
         for name in ("fault_quorum_too_small", "fault_vote_ignores_log", "fault_read_quorum_too_small"):
             workspace = common.make_base_workspace(tmp / name)
             for path in (workspace / "concord").glob("*.py"):
@@ -62,9 +70,9 @@ def main() -> int:
             caught += 1 if is_caught else 0
             lines.append(
                 f"{name:32s} rc={code}  expected=FAIL  -> {'CAUGHT' if is_caught else 'MISSED'}  "
-                f"failing={failed or ['?']}"
+                f"|  {summary_line(output)}"
             )
-            lines.append("    " + " | ".join(output.strip().splitlines()[-2:]))
+            lines.append("    failing: " + (", ".join(failed) if failed else "(none)"))
     lines.append("")
     lines.append(f"faults caught: {caught}/3")
     lines.append("RESULT: " + ("3/3 faults caught; starter passes" if caught == 3 else "MUTANT CHECK FAILED"))

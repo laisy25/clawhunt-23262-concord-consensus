@@ -18,7 +18,7 @@
 | --- | --- | --- |
 | 1. 一道完整的「共识算法库·Performance Optimization」题：任务、环境、参考解、Rubric、Blocking Criteria 齐全 | `TASK.md`/`harbor/instruction.md`（任务）；`harbor/environment/`（Dockerfile + starter 慢基线 + `docs/SPEC.md` 权威契约 + 20 公开测试 + `bench/` 确定性负载）；`harbor/solution/`（优化 `concord/log.py`、`concord/replica.py`、13 项回归测试、`solve.sh`）；`RUBRIC.md`；`BLOCKING_CRITERIA.md`；`harbor/tests/`（`test.sh` + 隐藏 verifier） | 包级测试 `test_four_parts_present`、`test_harbor_task_definition`、`test_reference_runs_and_matches_starter`；参考解 **100.00/100、resolved=true**（`evidence/verifier_reference.json`），未修改 starter **55.00/100、reward=0**（`evidence/verifier_baseline.json`）；参考解 `evidence/tests.txt` **33 passed**（20 公开 + 13 回归）；18/18 隐藏场景 trace 摘要与最终状态完全一致 |
 | 2. Rubric 准确可执行，覆盖代码质量、测试质量、修改范围、代码规范 | `RUBRIC.md` 6 维 100 分：正确性 35 / 性能 35 / **代码质量 10** / **测试质量 10** / **修改范围 5** / **代码规范 5**；每维写明执行函数、规则、阈值；`harbor/tests/verifier/` 的 `scope_check.py`、`quality_check.py`、`style_check.py`、`scenario_runner.py`、`run_verifier.py`、`faults/` 全部可执行 | `test_rubric_and_blocking`、`test_calibration_variants`；`evidence/mutants.txt`：参考测试对 3 个隐藏缺陷 **3/3 捕获**；校准变体：越界 95 / 弱测试 94 / 语义缺陷 26 均 `reward=0`（`evidence/verifier_*.json`） |
-| 3. 附至少一个主流强模型试做结果（输出与判分） | `MODEL_TRIAL.md`、`evidence/model_trial/`（提示原文、试做报告、提交代码/diff、判分 JSON、provenance、reward） | DeepSeek V4.1 Flash（`deepseek-v4.1-flash-agent`）隔离试做约 13 分钟：改 `concord/log.py`、`replica.py`、`cluster.py`，新增 `tests/test_optimized.py`（8 测试 / 130 断言）；verifier 判分 **100.00/100、resolved=true、reward=1**（12.72×、0.607 s、规模比 3.236×、3/3 缺陷、零越界）；`test_model_trial_artifacts_and_scores` |
+| 3. 附至少一个主流强模型试做结果（输出与判分） | `MODEL_TRIAL.md`、`evidence/model_trial/`（提示原文、试做报告、提交代码/diff、判分 JSON、provenance、reward） | DeepSeek V4.1 Flash（`deepseek-v4.1-flash-agent`）隔离试做约 16 分钟：改 `concord/log.py`、`replica.py`、`cluster.py`，新增 `tests/test_optimized.py`（8 测试 / 130 断言）；verifier 判分 **100.00/100、resolved=true、reward=1**（12.72×、0.607 s、规模比 3.236×、3/3 缺陷、零越界）；`test_model_trial_artifacts_and_scores` |
 | 4. 附来源与授权说明 | `SOURCES_AND_LICENSES.md`、`LICENSE`（MIT）、`LICENSE-DOCS.md`（CC BY 4.0 + 合成数据 CC0）、`identify.py`、`evidence/identify*.txt` | `test_sources_license_and_originality`、`test_checksums_cover_deliverables`；全原创、全合成、无真实数据/凭证/隐私/第三方素材；MIT + CC BY 4.0 + CC0 明确覆盖 AI 训练/评测/改写；`identify.py --check` 0 实质重复 |
 
 ## 二、结果一览
@@ -30,7 +30,7 @@
 | 参考解 + 越界改 `README.md` 一行 | 35 | 35 | 10 | 10 | 0 | 5 | **95.00** | BC-4 ❌ | 0 |
 | 参考解 + 弱测试（3 冒烟测试、0 缺陷捕获） | 35 | 35 | 10 | 4 | 5 | 5 | **94.00** | BC-3 ❌ | 0 |
 | starter + quorum 缺陷 + 参考测试 | 0 | 0 | 10 | 6 | 5 | 5 | **26.00** | BC-1/2/3 ❌ | 0 |
-| 强模型试做（DeepSeek V4.1 Flash，约 13 分钟） | 35 | 35（12.72×、0.607 s、3.236×） | 10 | 10（8 测试 / 130 断言 / 3-3） | 5 | 5 | **100.00** | 全过 | **1** |
+| 强模型试做（DeepSeek V4.1 Flash，约 16 分钟） | 35 | 35（12.72×、0.607 s、3.236×） | 10 | 10（8 测试 / 130 断言 / 3-3） | 5 | 5 | **100.00** | 全过 | **1** |
 
 > 参考解 `evidence/tests.txt`：20 公开 + 13 回归 = **33 passed**；`evidence/golden_crosscheck.txt`：18/18 隐藏场景 + 2 个性能负载与 oracle **完全一致**；`evidence/mutants.txt`：参考测试对 3 个隐藏缺陷 **3/3 捕获**。所有数字可用 `python scripts/run_local_check.py --with-baseline --with-calibration` 复跑重建。计时为同一台 Windows 11 / Python 3.14 机器上的 wall-clock 中位数，随机器负载在所列区间内波动。
 
@@ -138,7 +138,7 @@ harbor run -p harbor -a <agent> -m <model>
 | --- | --- | --- |
 | 1. 完整题（任务/环境/参考解/Rubric/Blocking） | `python -m pytest -q` | `9 passed`（`tests/test_package.py`）；`evidence/verifier_reference.json`：`rubric_score=100.0`、`resolved=true`、`reward=1` |
 | 2. Rubric 可执行（代码质量/测试质量/修改范围/代码规范） | `python scripts/run_local_check.py --with-baseline --with-calibration`（约 6 分钟） | 末尾：`tests.txt` 33 passed、`golden_crosscheck` all traces identical、`mutants` 3/3、`verifier reference` 100/100、`verifier baseline` 55/100、校准 95/94/26 均 reward 0 |
-| 3. 强模型试做（输出+判分） | `python -m pytest -q -k "model_trial or trial"` | `passed`；`evidence/model_trial/verifier_summary.txt`：`score=100.0 resolved=True reward=1 ... speedup=12.718 ... faults=3/3` |
+| 3. 强模型试做（输出+判分） | `python -m pytest -q -k "model_trial or trial"` | `passed`；`evidence/model_trial/verifier_summary.txt`：`score=100.0 resolved=True reward=1 ... speedup=12.718 ... faults=3/3`；原始输出/提示/报告/diff/provenance 均在 `evidence/model_trial/` |
 | 4. 来源与授权 | `python identify.py --check` 与 `python -m pytest -q -k "sources or checksums"` | `identical-content matches: 0 (substantive: 0)`、`no substantive overlap`；`passed`；`SHA256SUMS` 全量校验 |
 
 **版本锁定**：本仓库以 tag **`v1.0`** 标识本次交付（`git rev-parse v1.0` 得 commit hash；`SHA256SUMS`
@@ -151,7 +151,17 @@ harbor run -p harbor -a <agent> -m <model>
 - **未实跑**：本机没有 Docker，`harbor build/run` 容器内实跑与 `tests/test.sh` 容器入口未执行；本地以
   starter 副本 + 同一 `run_verifier.py` 做等价验证（参考解 100/100、starter 55/100、3 校准变体、
   强模型试做 100/100）。容器内唯一的额外依赖是 `pytest`/`ruff`（Dockerfile 已固定版本）。
-- **强模型试做**：单模型（DeepSeek V4.1 Flash）、单次运行、Windows/Python 3.14 本地环境；未做多模型
-  横向对比，未走 Harbor 容器。
+- **口径对齐（Dockerfile 交付 ≠ 本机已构建）**：①交付的是可直接构建的 `Dockerfile` + Harbor 1.4 结构，
+  不是容器构建产物或实跑日志。验收方在有 Docker 的机器上可执行：
+  `docker build -t concord-23262 harbor/environment` 与 `harbor run -p harbor -a oracle`（期望 `reward=1`）；
+  本机因无 Docker 守护进程未执行这两条命令，也没有容器内日志；等价验证用同一 `run_verifier.py`。
+- **验收方独立复算（无 Docker）**：`python -m pytest -q` → `9 passed`；
+  `python scripts/run_local_check.py --with-baseline --with-calibration` → 约 6 分钟后重建全部证据；
+  `python harbor/tests/verifier/run_verifier.py --submission <starter 副本> --out r.json --reward-dir rd` →
+  `TOTAL: 55.00/100 | resolved=False | reward=0`；对参考解副本 → `TOTAL: 100.00/100 | resolved=True | reward=1`。
+- **强模型试做**：单模型（DeepSeek V4.1 Flash，`deepseek-v4.1-flash-agent`，DSH agent 模式）、单次运行、
+  Windows/Python 3.14 本地环境；2026-12-22 约 20:36–20:52（+08:00），20:54:57 由 verifier 判分
+  （`evidence/model_trial/verifier_result.json` 的 `generated_at=2026-12-22T12:54:57Z`）；未做多模型横向对比，
+  未走 Harbor 容器。
 - **授权与合规**：全原创、全合成；无真实生产数据/凭证/隐私/第三方素材；MIT + CC BY 4.0 + CC0 覆盖
   AI 训练、评测与改写加工（`SOURCES_AND_LICENSES.md`）。

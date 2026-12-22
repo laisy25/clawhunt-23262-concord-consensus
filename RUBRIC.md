@@ -16,6 +16,20 @@
 | 修改范围 | 5 | BC-4 | `scope_check.check_scope` | 8 个受保护文件 SHA-256 不变；只允许改/加 `concord/**/*.py` 与 `tests/test_optimized.py`；导入/调用白名单 |
 | 代码规范 | 5 | — | `style_check.check_style` | 行宽 ≤100、无行尾空白/Tab、LF 且以换行结尾、模块 docstring、导入置顶无通配、命名规范 |
 
+### 判定入口与复跑命令
+
+| 维度 | 执行入口 | 关键输出字段 |
+| --- | --- | --- |
+| 正确性 | `run_verifier.py` → `check_public_tests` + `compare_hidden_cases` + `check_performance.outputs_ok` | `hidden.passed/total`、`public_tests.ok`、`performance.outputs_ok` |
+| 性能 | `run_verifier.py` → `check_performance`（`scenario_runner.py --mode timing`） | `performance.speedup`、`candidate_large_median_s`、`scaling_ratio`、`blocking` |
+| 代码质量 | `quality_check.check_quality` | `quality.score`、`*_violations`、`max_function_lines/module_lines/nesting` |
+| 测试质量 | `run_verifier.py` → `check_test_quality`（`faults/` 3 副本） | `test_quality.functions/asserts/faults_caught`、`blocking` |
+| 修改范围 | `scope_check.check_scope`（`manifest.json`） | `scope.ok`、`protected_changed/extra_files/import_problems` |
+| 代码规范 | `style_check.check_style` | `style.score`、`violations` |
+
+一键复跑：`python scripts/run_local_check.py --with-baseline --with-calibration`；单条：
+`python harbor/tests/verifier/run_verifier.py --submission <工作区> --out rubric.json --reward-dir <dir>`。
+
 ## 二、正确性（35，BC-1）
 
 **Blocking 条件**（全部满足才得 35，否则该维度 0 分且 `resolved=false`）：
@@ -130,7 +144,7 @@ quorum 短窗（leader+1 隔离）、选举限制/陈旧 follower、旧 leader �
 | 参考解 + 越界改 `README.md` 一行 | 35 | 35 | 10 | 10 | 0 | 5 | **95.00** | BC-4 ❌ | 0 | `evidence/verifier_scope_violation.json` |
 | 参考解 + 弱测试（3 冒烟测试，0 缺陷捕获） | 35 | 35 | 10 | 4 | 5 | 5 | **94.00** | BC-3 ❌ | 0 | `evidence/verifier_weak_tests.json` |
 | starter + quorum 缺陷 + 参考测试 | 0 | 0 | 10 | 6 | 5 | 5 | **26.00** | BC-1/2/3 ❌ | 0 | `evidence/verifier_semantic_fault.json` |
-| 强模型试做（DeepSeek V4.1 Flash，约 13 分钟） | 35 | 35（12.72×、0.607 s、3.236×） | 10 | 10（8 测试/130 断言/3-3） | 5 | 5 | **100.00** | 全过 | **1** | `evidence/model_trial/verifier_result.json` |
+| 强模型试做（DeepSeek V4.1 Flash，约 16 分钟） | 35 | 35（12.72×、0.607 s、3.236×） | 10 | 10（8 测试/130 断言/3-3） | 5 | 5 | **100.00** | 全过 | **1** | `evidence/model_trial/verifier_result.json` |
 
 复跑：`python scripts/run_local_check.py --with-baseline --with-calibration`（约 6 分钟，重建全部证据）；
 单条：`python harbor/tests/verifier/run_verifier.py --submission <工作区> --out <rubric.json> --reward-dir <dir>`。

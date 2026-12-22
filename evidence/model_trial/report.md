@@ -46,6 +46,9 @@
 
 ## Harness notes (added by the task author, not by the trial agent)
 
+- **Timeline (local +08:00)**: trial launched 20:36, first edit 20:41:07, last edit 20:49:27,
+  trial report received ~20:52; verifier scoring ran at 20:54:57
+  (`generated_at=2026-12-22T12:54:57Z` in `verifier_result.json`).
 - **Score by our hidden verifier** (fresh run after the trial, see
   `verifier_result.json` / `verifier_summary.txt`): **100.00/100, resolved=true,
   reward=1**; correctness 35 (public 20/20, hidden 18/18 with 7 installs and 203
