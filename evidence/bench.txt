@@ -1,0 +1,36 @@
+CONCORD evidence: benchmark (Windows, Python 3.14, single machine)
+
+== replication ==
+$ python bench/bench.py --profile replication --seed 23062 --size 2400 --repeat 3 --repeat 3   # reference
+{"best_s": 0.5487, "client_ok": 2400, "median_s": 0.5718, "messages_sent": 42968, "profile": "replication", "repeat": 3, "seed": 23062, "size": 2400, "ticks": 4900, "times_s": [0.5487, 0.5718, 0.5906], "trace_digest": "c0b2c7659b20fec85425200fd1b7c4e2331572893756aed5a88ad058d6b73ec5", "trace_events": 57464}
+$ python bench/bench.py --profile replication --seed 23062 --size 2400 --repeat 3 --repeat 1   # unmodified starter
+{"best_s": 8.0611, "client_ok": 2400, "median_s": 8.0611, "messages_sent": 42968, "profile": "replication", "repeat": 1, "seed": 23062, "size": 2400, "ticks": 4900, "times_s": [8.0611], "trace_digest": "c0b2c7659b20fec85425200fd1b7c4e2331572893756aed5a88ad058d6b73ec5", "trace_events": 57464}
+
+== scaling-600 ==
+$ python bench/bench.py --profile scaling --seed 23064 --size 600 --repeat 3 --repeat 3   # reference
+{"best_s": 0.1416, "client_ok": 600, "median_s": 0.1433, "messages_sent": 10792, "profile": "scaling", "repeat": 3, "seed": 23064, "size": 600, "ticks": 1300, "times_s": [0.15, 0.1433, 0.1416], "trace_digest": "ff87e045736ddb5021c07de4ac5284e24dd656c5532ea08ac4facd07ef654424", "trace_events": 14428}
+$ python bench/bench.py --profile scaling --seed 23064 --size 600 --repeat 3 --repeat 1   # unmodified starter
+{"best_s": 0.575, "client_ok": 600, "median_s": 0.575, "messages_sent": 10792, "profile": "scaling", "repeat": 1, "seed": 23064, "size": 600, "ticks": 1300, "times_s": [0.575], "trace_digest": "ff87e045736ddb5021c07de4ac5284e24dd656c5532ea08ac4facd07ef654424", "trace_events": 14428}
+
+== scaling-2400 ==
+$ python bench/bench.py --profile scaling --seed 23064 --size 2400 --repeat 3 --repeat 3   # reference
+{"best_s": 0.5477, "client_ok": 2400, "median_s": 0.5557, "messages_sent": 42952, "profile": "scaling", "repeat": 3, "seed": 23064, "size": 2400, "ticks": 4900, "times_s": [0.5628, 0.5557, 0.5477], "trace_digest": "289730cd8ecb43a1a2df397c896fbbca1c490943b9c7d0ed358923fb5081f57c", "trace_events": 57448}
+$ python bench/bench.py --profile scaling --seed 23064 --size 2400 --repeat 3 --repeat 1   # unmodified starter
+{"best_s": 7.8576, "client_ok": 2400, "median_s": 7.8576, "messages_sent": 42952, "profile": "scaling", "repeat": 1, "seed": 23064, "size": 2400, "ticks": 4900, "times_s": [7.8576], "trace_digest": "289730cd8ecb43a1a2df397c896fbbca1c490943b9c7d0ed358923fb5081f57c", "trace_events": 57448}
+
+== failover ==
+$ python bench/bench.py --profile failover --seed 23063 --repeat 3 --repeat 3   # reference
+{"best_s": 0.0745, "client_ok": 300, "median_s": 0.0781, "messages_sent": 5306, "profile": "failover", "repeat": 3, "seed": 23063, "size": 300, "ticks": 1000, "times_s": [0.0781, 0.0745, 0.079], "trace_digest": "f04a4b677959751bab82deacee35e90201c7b85dcf1095383627e0e5e81bac79", "trace_events": 7104}
+$ python bench/bench.py --profile failover --seed 23063 --repeat 3 --repeat 1   # unmodified starter
+{"best_s": 0.0914, "client_ok": 300, "median_s": 0.0914, "messages_sent": 5306, "profile": "failover", "repeat": 1, "seed": 23063, "size": 300, "ticks": 1000, "times_s": [0.0914], "trace_digest": "f04a4b677959751bab82deacee35e90201c7b85dcf1095383627e0e5e81bac79", "trace_events": 7104}
+
+== mixed ==
+$ python bench/bench.py --profile mixed --seed 23065 --repeat 3 --repeat 3   # reference
+{"best_s": 0.052, "client_ok": 200, "median_s": 0.0629, "messages_sent": 4042, "profile": "mixed", "repeat": 3, "seed": 23065, "size": 200, "ticks": 700, "times_s": [0.0633, 0.0629, 0.052], "trace_digest": "58bbc6dd06addc13e95846cc932a53a2ed903778e7fc3471cdae440549d8537a", "trace_events": 5247}
+$ python bench/bench.py --profile mixed --seed 23065 --repeat 3 --repeat 1   # unmodified starter
+{"best_s": 0.0631, "client_ok": 200, "median_s": 0.0631, "messages_sent": 4042, "profile": "mixed", "repeat": 1, "seed": 23065, "size": 200, "ticks": 700, "times_s": [0.0631], "trace_digest": "58bbc6dd06addc13e95846cc932a53a2ed903778e7fc3471cdae440549d8537a", "trace_events": 5247}
+
+== summary ==
+replication 2400: starter 8.0611s -> reference 0.5718s => speedup 14.10x
+scaling 600 -> 2400 (reference): 0.1433s -> 0.5557s => ratio 3.88x
+trace digests equal (replication): True

@@ -1,0 +1,12 @@
+CONCORD reference regression tests vs starter and injected semantic faults
+
+unmodified starter               rc=0  expected=PASS  -> PASS   |   warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+fault_quorum_too_small           rc=1  expected=FAIL  -> CAUGHT  failing=['test_quorum_commit_requires_majority']
+     |   warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+fault_vote_ignores_log           rc=1  expected=FAIL  -> CAUGHT  failing=['test_stale_follower_cannot_win_and_committed_entries_survive', 'test_three_node_quorum_and_batch_catch_up', 'test_quorum_commit_requires_majority', 'test_snapshot_install_catches_up_lagging_follower']
+     |   warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+fault_read_quorum_too_small      rc=1  expected=FAIL  -> CAUGHT  failing=['test_read_requires_majority_confirmation']
+     |   warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+faults caught: 3/3
+RESULT: 3/3 faults caught; starter passes

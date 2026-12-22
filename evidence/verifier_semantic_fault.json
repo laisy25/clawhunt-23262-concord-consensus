@@ -1,0 +1,253 @@
+{
+ "blocking": {
+  "correctness": false,
+  "performance": false,
+  "scope": true,
+  "test_quality": false
+ },
+ "elapsed_seconds": 98.2,
+ "generated_at": "2026-12-22T13:05:58Z",
+ "hidden": {
+  "candidate_error": null,
+  "coverage": {
+   "cases": 18,
+   "heals": 9,
+   "installs": 5,
+   "partitions": 9,
+   "reads_not_leader": 28,
+   "reads_not_ready": 7,
+   "reads_ok": 100,
+   "reads_timeout": 6,
+   "snapshots": 82,
+   "verified_nodes": 0
+  },
+  "failures": [
+   {
+    "case": "h03_quorum_window",
+    "reason": "summary differs: ['final_states', 'trace_digest']; trace_digest: oracle=2bff897a92cc36b3462e205fd53dc2070f1b742c36251573a57b60e1d9a58226 candidate=c2ee8bd6de8ebdd9e7410454f7536945a24667e9fe926619b8dba1f6197b2f03"
+   },
+   {
+    "case": "h09_batch_catch_up",
+    "reason": "summary differs: ['trace_digest']; trace_digest: oracle=0af11235b8db26fb97e1bc516e949911ad13632609cbfe2f78a8bd44401f48ad candidate=49d62a326564040b7e607e59257dc562012d06e4d006b92a72f81ff84efa106d"
+   },
+   {
+    "case": "h11_seven_nodes_failover",
+    "reason": "summary differs: ['trace_digest']; trace_digest: oracle=a098b1221dbd0c0cf36e99ec333dea610f06e9a18e770ae306ea91620f73b1ac candidate=931b420572d38793f5f3769037420fdb556b6eab7a2bdf959abd4fb637ae91b6"
+   },
+   {
+    "case": "h12_partition_churn",
+    "reason": "summary differs: ['trace_digest']; trace_digest: oracle=59ac403ebf01bf7411540839a779c17d8e858c37b082966b31b5685568c4a1b7 candidate=4410d46d9469aeb34f2e759b28ad4014df9049d4cf9e92e3a75c116fceaf7817"
+   },
+   {
+    "case": "r930001",
+    "reason": "summary differs: ['final_states', 'trace_digest']; trace_digest: oracle=29f959c513efd7ade7a0366a13e0bd07ac17bf7322f14208924f95aa4ee497f3 candidate=7d743aa0647ccef29bd9924be48dd89b26c6f95f86406bfd334458aab7b602bb"
+   },
+   {
+    "case": "r930003",
+    "reason": "summary differs: ['trace_digest']; trace_digest: oracle=2f3f6dd031b59fdcfcc7b7b33e62cdde9a5849a1962ac3346830f94f66306ce3 candidate=6cbe8ff19bb39be0286cc1ad216247f090eb887d50eb027161ad2e3045011ab8"
+   },
+   {
+    "case": "r930005",
+    "reason": "summary differs: ['final_states', 'messages_delivered', 'messages_dropped', 'messages_sent', 'trace_digest', 'trace_events']; messages_dropped: oracle=159 candidate=195"
+   },
+   {
+    "case": "r930006",
+    "reason": "summary differs: ['trace_digest']; trace_digest: oracle=b202275915dfb33e99ec77f1ee62905f17880f9c3ea5fd1bd51f7f5180ea73d5 candidate=822e4d76bb1a4834c6ca50b8a493fee532ad43c9c91f5bee398772ac9dbc0168"
+   }
+  ],
+  "ok": false,
+  "oracle_error": null,
+  "passed": 10,
+  "total": 18
+ },
+ "performance": {
+  "blocking": false,
+  "candidate_large_median_s": 8.2596,
+  "candidate_large_samples_s": [
+   8.2302,
+   8.695,
+   7.9305,
+   8.2596,
+   8.4261
+  ],
+  "candidate_small_median_s": 0.6119,
+  "candidate_small_samples_s": [
+   0.6119,
+   0.6053,
+   0.6147,
+   0.6154,
+   0.6071
+  ],
+  "errors": [],
+  "ok": true,
+  "oracle_large_median_s": 8.5716,
+  "oracle_large_samples_s": [
+   8.3625,
+   8.5716,
+   8.7378
+  ],
+  "output_detail": [
+   "large summary differs: ['trace_digest']",
+   "small summary differs: ['trace_digest']"
+  ],
+  "outputs_ok": false,
+  "scaling_ratio": 13.498,
+  "score": 0.0,
+  "seed": 923062,
+  "size": 2400,
+  "small_size": 600,
+  "speedup": 1.038,
+  "tiers": []
+ },
+ "public_tests": {
+  "ok": false,
+  "passed": 1,
+  "returncode": 1,
+  "seconds": 2.762,
+  "tail": [
+   "tests\\test_public.py:323: AssertionError",
+   "=========================== short test summary info ===========================",
+   "FAILED tests/test_public.py::test_quorum_commit_requires_majority - assert 2 ...",
+   "1 failed, 19 passed in 0.98s",
+   "C:\\Users\\36315\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.",
+   "The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.",
+   "",
+   "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+  ]
+ },
+ "quality": {
+  "api_doc_violations": [],
+  "files": [
+   "concord/__init__.py",
+   "concord/cluster.py",
+   "concord/log.py",
+   "concord/messages.py",
+   "concord/model.py",
+   "concord/readbarrier.py",
+   "concord/replica.py",
+   "concord/trace.py"
+  ],
+  "function_length_violations": [],
+  "hygiene_violations": [],
+  "max_function_lines": 49,
+  "max_module_lines": 633,
+  "max_nesting": 2,
+  "max_score": 10.0,
+  "module_length_violations": [],
+  "nesting_violations": [],
+  "ok": true,
+  "score": 10.0,
+  "swallow_violations": []
+ },
+ "resolved": false,
+ "reward": 0,
+ "rubric_score": 26.0,
+ "scope": {
+  "extra_files": [],
+  "files_checked": [
+   "concord/__init__.py",
+   "concord/cluster.py",
+   "concord/log.py",
+   "concord/messages.py",
+   "concord/model.py",
+   "concord/readbarrier.py",
+   "concord/replica.py",
+   "concord/trace.py",
+   "tests/test_optimized.py"
+  ],
+  "import_problems": [],
+  "ok": true,
+  "protected_changed": [],
+  "protected_missing": [],
+  "test_file_present": true
+ },
+ "scores": {
+  "code_quality": {
+   "max": 10,
+   "score": 10.0
+  },
+  "conventions": {
+   "max": 5,
+   "score": 5.0
+  },
+  "correctness": {
+   "max": 35,
+   "score": 0.0
+  },
+  "performance": {
+   "max": 35,
+   "score": 0.0
+  },
+  "scope": {
+   "max": 5,
+   "score": 5.0
+  },
+  "test_quality": {
+   "max": 10,
+   "score": 6.0
+  }
+ },
+ "style": {
+  "files": [
+   "concord/__init__.py",
+   "concord/cluster.py",
+   "concord/log.py",
+   "concord/messages.py",
+   "concord/model.py",
+   "concord/readbarrier.py",
+   "concord/replica.py",
+   "concord/trace.py",
+   "tests/test_optimized.py"
+  ],
+  "max_score": 5.0,
+  "ok": true,
+  "score": 5.0,
+  "violations": {}
+ },
+ "submission": "C:\\Users\\36315\\AppData\\Local\\Temp\\concord-calibration-fp93qlb6\\semantic_fault",
+ "task": "clawhunt-23262-concord-consensus-optimization",
+ "test_quality": {
+  "asserts": 78,
+  "blocking": false,
+  "candidate_passes": false,
+  "candidate_tail": [
+   "FAILED tests/test_optimized.py::test_quorum_commit_requires_majority - assert...",
+   "1 failed, 12 passed in 0.84s",
+   "C:\\Users\\36315\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.",
+   "The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.",
+   "",
+   "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+  ],
+  "faults": {
+   "fault_quorum_too_small": {
+    "caught": true,
+    "seconds": 2.735,
+    "tail": [
+     "",
+     "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    ]
+   },
+   "fault_read_quorum_too_small": {
+    "caught": true,
+    "seconds": 2.662,
+    "tail": [
+     "",
+     "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    ]
+   },
+   "fault_vote_ignores_log": {
+    "caught": true,
+    "seconds": 2.954,
+    "tail": [
+     "",
+     "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    ]
+   }
+  },
+  "faults_caught": 3,
+  "file_present": true,
+  "functions": 13,
+  "ok": false,
+  "score": 6.0
+ }
+}

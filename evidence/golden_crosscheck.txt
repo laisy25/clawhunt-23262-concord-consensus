@@ -1,0 +1,28 @@
+CONCORD golden crosscheck: unmodified starter (oracle) vs reference solution
+reference workspace: C:\Users\36315\AppData\Local\Temp\concord-golden-de3y43zn\ref
+
+h01_basic_replication                IDENTICAL trace=41de0e4db1f52efb… events=224 installs=0 snapshots=0 reads_ok=3 timeouts=0
+h02_three_nodes_and_reads            IDENTICAL trace=34d4e18e875fadb9… events=284 installs=0 snapshots=0 reads_ok=3 timeouts=1
+h03_quorum_window                    IDENTICAL trace=2bff897a92cc36b3… events=122 installs=0 snapshots=0 reads_ok=0 timeouts=0
+h04_election_restriction             IDENTICAL trace=d3dfe75212cc9500… events=459 installs=0 snapshots=0 reads_ok=3 timeouts=0
+h05_conflict_truncation_install      IDENTICAL trace=49da7cd4720a7f05… events=593 installs=1 snapshots=4 reads_ok=2 timeouts=0
+h06_snapshot_lagging_follower        IDENTICAL trace=b7a9457564d8e0ac… events=797 installs=1 snapshots=24 reads_ok=3 timeouts=0
+h07_read_barrier_timeout             IDENTICAL trace=e681e94dd1a56d1c… events=192 installs=0 snapshots=0 reads_ok=1 timeouts=1
+h08_read_not_ready_early             IDENTICAL trace=060213e28c6a031b… events=251 installs=0 snapshots=0 reads_ok=31 timeouts=0
+h09_batch_catch_up                   IDENTICAL trace=0af11235b8db26fb… events=633 installs=0 snapshots=0 reads_ok=2 timeouts=0
+h10_command_semantics                IDENTICAL trace=97d568ed6d7c5365… events=250 installs=0 snapshots=0 reads_ok=2 timeouts=0
+h11_seven_nodes_failover             IDENTICAL trace=a098b1221dbd0c0c… events=1370 installs=0 snapshots=14 reads_ok=2 timeouts=1
+h12_partition_churn                  IDENTICAL trace=59ac403ebf01bf74… events=1094 installs=1 snapshots=24 reads_ok=3 timeouts=1
+r930001                              IDENTICAL trace=29f959c513efd7ad… events=1957 installs=0 snapshots=0 reads_ok=43 timeouts=0
+r930002                              IDENTICAL trace=299b5f43094c10be… events=840 installs=1 snapshots=27 reads_ok=29 timeouts=4
+r930003                              IDENTICAL trace=2f3f6dd031b59fdc… events=1454 installs=1 snapshots=33 reads_ok=32 timeouts=3
+r930004                              IDENTICAL trace=ea1b7ba480c87135… events=769 installs=2 snapshots=27 reads_ok=23 timeouts=0
+r930005                              IDENTICAL trace=708aa45cae2b81ea… events=1674 installs=0 snapshots=15 reads_ok=28 timeouts=3
+r930006                              IDENTICAL trace=b202275915dfb33e… events=1720 installs=0 snapshots=35 reads_ok=31 timeouts=2
+
+hidden cases: 18/18 identical summaries and independent checks
+workload timing        seed=923062 size= 2400 IDENTICAL trace=76e83c384010d25b… oracle=8.343s reference=0.616s
+workload scaling-small seed=923062 size=  600 IDENTICAL trace=a37bb04a772b2ad6… oracle=0.645s reference=0.188s
+workload outputs: 2/2 identical summaries
+
+RESULT: all traces identical

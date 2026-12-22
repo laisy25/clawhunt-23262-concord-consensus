@@ -1,0 +1,180 @@
+{
+ "blocking": {
+  "correctness": true,
+  "performance": false,
+  "scope": true,
+  "test_quality": false
+ },
+ "elapsed_seconds": 85.83,
+ "generated_at": "2026-12-22T13:02:29Z",
+ "hidden": {
+  "candidate_error": null,
+  "coverage": {
+   "cases": 18,
+   "heals": 22,
+   "installs": 7,
+   "partitions": 22,
+   "reads_not_leader": 71,
+   "reads_not_ready": 13,
+   "reads_ok": 241,
+   "reads_timeout": 16,
+   "snapshots": 203,
+   "verified_nodes": 0
+  },
+  "failures": [],
+  "ok": true,
+  "oracle_error": null,
+  "passed": 18,
+  "total": 18
+ },
+ "performance": {
+  "blocking": false,
+  "candidate_large_median_s": 8.2322,
+  "candidate_large_samples_s": [
+   8.2322,
+   8.1488,
+   8.055,
+   8.7475,
+   8.6214
+  ],
+  "candidate_small_median_s": 0.6683,
+  "candidate_small_samples_s": [
+   0.6806,
+   0.6796,
+   0.6433,
+   0.6683,
+   0.6364
+  ],
+  "errors": [],
+  "ok": true,
+  "oracle_large_median_s": 8.1001,
+  "oracle_large_samples_s": [
+   8.1001,
+   8.1508,
+   8.0149
+  ],
+  "output_detail": [],
+  "outputs_ok": true,
+  "scaling_ratio": 12.318,
+  "score": 0.0,
+  "seed": 923062,
+  "size": 2400,
+  "small_size": 600,
+  "speedup": 0.984,
+  "tiers": []
+ },
+ "public_tests": {
+  "ok": true,
+  "passed": 20,
+  "returncode": 0,
+  "seconds": 2.756,
+  "tail": [
+   "....................                                                     [100%]",
+   "20 passed in 0.90s",
+   "C:\\Users\\36315\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.",
+   "The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.",
+   "",
+   "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+  ]
+ },
+ "quality": {
+  "api_doc_violations": [],
+  "files": [
+   "concord/__init__.py",
+   "concord/cluster.py",
+   "concord/log.py",
+   "concord/messages.py",
+   "concord/model.py",
+   "concord/readbarrier.py",
+   "concord/replica.py",
+   "concord/trace.py"
+  ],
+  "function_length_violations": [],
+  "hygiene_violations": [],
+  "max_function_lines": 49,
+  "max_module_lines": 633,
+  "max_nesting": 2,
+  "max_score": 10.0,
+  "module_length_violations": [],
+  "nesting_violations": [],
+  "ok": true,
+  "score": 10.0,
+  "swallow_violations": []
+ },
+ "resolved": false,
+ "reward": 0,
+ "rubric_score": 55.0,
+ "scope": {
+  "extra_files": [],
+  "files_checked": [
+   "concord/__init__.py",
+   "concord/cluster.py",
+   "concord/log.py",
+   "concord/messages.py",
+   "concord/model.py",
+   "concord/readbarrier.py",
+   "concord/replica.py",
+   "concord/trace.py"
+  ],
+  "import_problems": [],
+  "ok": true,
+  "protected_changed": [],
+  "protected_missing": [],
+  "test_file_present": false
+ },
+ "scores": {
+  "code_quality": {
+   "max": 10,
+   "score": 10.0
+  },
+  "conventions": {
+   "max": 5,
+   "score": 5.0
+  },
+  "correctness": {
+   "max": 35,
+   "score": 35.0
+  },
+  "performance": {
+   "max": 35,
+   "score": 0.0
+  },
+  "scope": {
+   "max": 5,
+   "score": 5.0
+  },
+  "test_quality": {
+   "max": 10,
+   "score": 0.0
+  }
+ },
+ "style": {
+  "files": [
+   "concord/__init__.py",
+   "concord/cluster.py",
+   "concord/log.py",
+   "concord/messages.py",
+   "concord/model.py",
+   "concord/readbarrier.py",
+   "concord/replica.py",
+   "concord/trace.py"
+  ],
+  "max_score": 5.0,
+  "ok": true,
+  "score": 5.0,
+  "violations": {}
+ },
+ "submission": "C:\\Users\\36315\\AppData\\Local\\Temp\\concord-local-ef4wwurr\\base",
+ "task": "clawhunt-23262-concord-consensus-optimization",
+ "test_quality": {
+  "asserts": 0,
+  "blocking": false,
+  "candidate_passes": false,
+  "faults": {},
+  "faults_caught": 0,
+  "file_present": false,
+  "functions": 0,
+  "ok": false,
+  "score": 0.0
+ }
+}

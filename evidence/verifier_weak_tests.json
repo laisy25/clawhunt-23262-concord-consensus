@@ -1,0 +1,220 @@
+{
+ "blocking": {
+  "correctness": true,
+  "performance": true,
+  "scope": true,
+  "test_quality": false
+ },
+ "elapsed_seconds": 56.12,
+ "generated_at": "2026-12-22T13:04:20Z",
+ "hidden": {
+  "candidate_error": null,
+  "coverage": {
+   "cases": 18,
+   "heals": 22,
+   "installs": 7,
+   "partitions": 22,
+   "reads_not_leader": 71,
+   "reads_not_ready": 13,
+   "reads_ok": 241,
+   "reads_timeout": 16,
+   "snapshots": 203,
+   "verified_nodes": 0
+  },
+  "failures": [],
+  "ok": true,
+  "oracle_error": null,
+  "passed": 18,
+  "total": 18
+ },
+ "performance": {
+  "blocking": true,
+  "candidate_large_median_s": 0.6339,
+  "candidate_large_samples_s": [
+   0.5947,
+   0.6339,
+   0.647,
+   0.6315,
+   0.6503
+  ],
+  "candidate_small_median_s": 0.1837,
+  "candidate_small_samples_s": [
+   0.1863,
+   0.1782,
+   0.1792,
+   0.1876,
+   0.1837
+  ],
+  "errors": [],
+  "ok": true,
+  "oracle_large_median_s": 8.5615,
+  "oracle_large_samples_s": [
+   8.2213,
+   8.7024,
+   8.5615
+  ],
+  "output_detail": [],
+  "outputs_ok": true,
+  "scaling_ratio": 3.45,
+  "score": 35.0,
+  "seed": 923062,
+  "size": 2400,
+  "small_size": 600,
+  "speedup": 13.505,
+  "tiers": [
+   "base(22): >= 8x, <= 1.2s, <= 5x",
+   "speedup>=9x (+5)",
+   "speedup>=11x (+5)",
+   "scaling<= 4.9x (+3)"
+  ]
+ },
+ "public_tests": {
+  "ok": true,
+  "passed": 20,
+  "returncode": 0,
+  "seconds": 2.578,
+  "tail": [
+   "....................                                                     [100%]",
+   "20 passed in 0.81s",
+   "C:\\Users\\36315\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.",
+   "The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.",
+   "",
+   "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+  ]
+ },
+ "quality": {
+  "api_doc_violations": [],
+  "files": [
+   "concord/__init__.py",
+   "concord/cluster.py",
+   "concord/log.py",
+   "concord/messages.py",
+   "concord/model.py",
+   "concord/readbarrier.py",
+   "concord/replica.py",
+   "concord/trace.py"
+  ],
+  "function_length_violations": [],
+  "hygiene_violations": [],
+  "max_function_lines": 51,
+  "max_module_lines": 664,
+  "max_nesting": 2,
+  "max_score": 10.0,
+  "module_length_violations": [],
+  "nesting_violations": [],
+  "ok": true,
+  "score": 10.0,
+  "swallow_violations": []
+ },
+ "resolved": false,
+ "reward": 0,
+ "rubric_score": 94.0,
+ "scope": {
+  "extra_files": [],
+  "files_checked": [
+   "concord/__init__.py",
+   "concord/cluster.py",
+   "concord/log.py",
+   "concord/messages.py",
+   "concord/model.py",
+   "concord/readbarrier.py",
+   "concord/replica.py",
+   "concord/trace.py",
+   "tests/test_optimized.py"
+  ],
+  "import_problems": [],
+  "ok": true,
+  "protected_changed": [],
+  "protected_missing": [],
+  "test_file_present": true
+ },
+ "scores": {
+  "code_quality": {
+   "max": 10,
+   "score": 10.0
+  },
+  "conventions": {
+   "max": 5,
+   "score": 5.0
+  },
+  "correctness": {
+   "max": 35,
+   "score": 35.0
+  },
+  "performance": {
+   "max": 35,
+   "score": 35.0
+  },
+  "scope": {
+   "max": 5,
+   "score": 5.0
+  },
+  "test_quality": {
+   "max": 10,
+   "score": 4.0
+  }
+ },
+ "style": {
+  "files": [
+   "concord/__init__.py",
+   "concord/cluster.py",
+   "concord/log.py",
+   "concord/messages.py",
+   "concord/model.py",
+   "concord/readbarrier.py",
+   "concord/replica.py",
+   "concord/trace.py",
+   "tests/test_optimized.py"
+  ],
+  "max_score": 5.0,
+  "ok": true,
+  "score": 5.0,
+  "violations": {}
+ },
+ "submission": "C:\\Users\\36315\\AppData\\Local\\Temp\\concord-calibration-fp93qlb6\\weak_tests",
+ "task": "clawhunt-23262-concord-consensus-optimization",
+ "test_quality": {
+  "asserts": 5,
+  "blocking": false,
+  "candidate_passes": true,
+  "candidate_tail": [
+   "...                                                                      [100%]",
+   "3 passed in 0.61s",
+   "C:\\Users\\36315\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.",
+   "The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.",
+   "",
+   "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+  ],
+  "faults": {
+   "fault_quorum_too_small": {
+    "caught": false,
+    "seconds": 2.272,
+    "tail": [
+     "",
+     "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    ]
+   },
+   "fault_read_quorum_too_small": {
+    "caught": false,
+    "seconds": 2.659,
+    "tail": [
+     "",
+     "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    ]
+   },
+   "fault_vote_ignores_log": {
+    "caught": false,
+    "seconds": 2.718,
+    "tail": [
+     "",
+     "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    ]
+   }
+  },
+  "faults_caught": 0,
+  "file_present": true,
+  "functions": 3,
+  "ok": false,
+  "score": 4.0
+ }
+}

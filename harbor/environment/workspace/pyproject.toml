@@ -1,0 +1,19 @@
+[project]
+name = "concord"
+version = "1.0.0"
+description = "CONCORD: a deterministic Raft-style replicated-log library and simulator"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]

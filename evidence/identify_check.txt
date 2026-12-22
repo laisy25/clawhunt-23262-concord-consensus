@@ -1,0 +1,23 @@
+sibling deliveries compared: 50
+sibling files hashed: 37796
+identical-content matches: 19 (substantive: 0)
+  [boilerplate] clawhunt-22836/LICENSE == LICENSE
+  [boilerplate] clawhunt-23080/LICENSE == LICENSE
+  [boilerplate] clawhunt-23100/LICENSE == LICENSE
+  [boilerplate] clawhunt-8248/initial/pytest.ini == pytest.ini
+  [boilerplate] clawhunt-8248/LICENSE == LICENSE
+  [boilerplate] clawhunt-8248/solution/pytest.ini == pytest.ini
+  [boilerplate] clawhunt-8253/alternate/pytest.ini == pytest.ini
+  [boilerplate] clawhunt-8253/evidence/model-trial/workspace/pytest.ini == pytest.ini
+  [boilerplate] clawhunt-8253/evidence/model-trial-b/workspace/pytest.ini == pytest.ini
+  [boilerplate] clawhunt-8253/LICENSE == LICENSE
+  [boilerplate] clawhunt-8253/negative/partial/pytest.ini == pytest.ini
+  [boilerplate] clawhunt-8253/solution/pytest.ini == pytest.ini
+  [boilerplate] clawhunt-8253/task/workspace/pytest.ini == pytest.ini
+  [boilerplate] clawhunt-8254/negative/empty/pytest.ini == pytest.ini
+  [boilerplate] clawhunt-8254/negative/naive/pytest.ini == pytest.ini
+  [boilerplate] clawhunt-8254/task/reference_solution/pytest.ini == pytest.ini
+  [boilerplate] clawhunt-8254/task/workspace/pytest.ini == pytest.ini
+  [boilerplate] clawhunt-8254/trials/deepseek-v4.1-flash/workspace/pytest.ini == pytest.ini
+  [boilerplate] clawhunt-8254/trials/deepseek-v4.1-flash-agent/workspace/pytest.ini == pytest.ini
+RESULT: no substantive overlap with sibling deliveries (task content is original)

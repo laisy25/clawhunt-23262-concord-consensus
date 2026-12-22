@@ -1,0 +1,45 @@
+schema_version = "1.4"
+
+[task]
+name = "laisy25/concord-consensus-optimization"
+authors = [{ name = "laisy25" }]
+description = "Optimise a deterministic Raft-style consensus library (leader election, log replication and conflict truncation, majority commit, snapshots and InstallSnapshot, linearizable ReadIndex) to reach an 8x+ speedup with linear scaling while keeping the canonical event trace byte-for-byte identical."
+keywords = [
+  "performance-optimization",
+  "consensus",
+  "raft",
+  "replicated-log",
+  "distributed-systems",
+  "snapshot",
+  "read-index",
+  "python",
+  "expert",
+]
+
+[metadata]
+difficulty = "expert"
+category = "optimization"
+domain = "consensus-algorithms"
+task_id = "clawhunt-23262"
+source = "clawhunt-23262"
+license = "MIT (code) + CC BY 4.0 (docs)"
+estimated_agent_time_minutes = 60
+rubric = "RUBRIC.md (repository root); executable scoring in harbor/tests/verifier/run_verifier.py"
+blocking_criteria = "BLOCKING_CRITERIA.md (repository root)"
+
+[verifier]
+timeout_sec = 900.0
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 900.0
+workdir = "/app"
+network_mode = "no-network"
+cpus = 1
+memory_mb = 2048
+storage_mb = 4096
+
+[solution]
+env = {}

@@ -1,0 +1,38 @@
+{
+ "allowed": [
+  "concord/**",
+  "tests/test_optimized.py"
+ ],
+ "notes": "Protected starter files are SHA-256 locked. The solver may modify concord/**/*.py and add tests/test_optimized.py only.",
+ "protected": {
+  ".gitignore": "133721e3dbefdfbec4309f3e7773073e56cea5c653d0f0ee5d91c5c2bbb81b59",
+  "README.md": "7005235f256520588a3202ce9ad4990539927cdb12c2704c6c12c6457d2df2dc",
+  "bench/__init__.py": "a51e56742af757fb582a1725c7afeca41e70f25441b14fe3da7b10aef496df2b",
+  "bench/bench.py": "51bbfc92a274624117fb55bad440b54efb01110e254e2e5205cfe68f60bf5748",
+  "bench/workload.py": "f261dc6ded5b39c5af9f9589b0793581aaea16152f2782700ca88dfd1557e8e1",
+  "docs/SPEC.md": "706e01cb4caed12746a8f4c71472085b9d80f8ef2ca33e261d7d34b74036cfd5",
+  "pyproject.toml": "4b67ab9894b900a6aa3dbea6fdd382b672a41014b540f172b70b86c8fea92795",
+  "tests/test_public.py": "8629d276b4518041becef42ef4f01935254d29daf1d148471a82d0ffe78dca90"
+ },
+ "public_api": [
+  "Cluster",
+  "ClusterConfig",
+  "CommandError",
+  "ConfigError",
+  "Entry",
+  "LogError",
+  "NOP_COMMAND",
+  "NodeNotFoundError",
+  "PROTOCOL_VERSION",
+  "PartitionError",
+  "Replica",
+  "ReplicatedLog",
+  "Trace",
+  "__version__",
+  "apply_command",
+  "stable_hash",
+  "state_digest",
+  "validate_command"
+ ],
+ "task": "clawhunt-23262-concord-consensus-optimization"
+}

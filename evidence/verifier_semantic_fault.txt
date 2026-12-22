@@ -1,0 +1,10 @@
+semantic_fault: score=26.0 resolved=False reward=0 blocking={'correctness': False, 'performance': False, 'scope': True, 'test_quality': False}
+  scores={'code_quality': 10.0, 'conventions': 5.0, 'correctness': 0.0, 'performance': 0.0, 'scope': 5.0, 'test_quality': 6.0}
+  test quality: FAIL (13 tests, 78 asserts, faults 3/3)
+  TOTAL: 26.00/100 | resolved=False | reward=0
+    hidden fail: h03_quorum_window: summary differs: ['final_states', 'trace_digest']; trace_digest: oracle=2bff897a92cc36b3462e205fd53dc2070f1b742c36251573a57b60e1d9a58226 candidate=c2ee8bd6de8ebdd9e7410454f7536945a24667e9fe926619b8dba1f6197b2f03
+    hidden fail: h09_batch_catch_up: summary differs: ['trace_digest']; trace_digest: oracle=0af11235b8db26fb97e1bc516e949911ad13632609cbfe2f78a8bd44401f48ad candidate=49d62a326564040b7e607e59257dc562012d06e4d006b92a72f81ff84efa106d
+    hidden fail: h11_seven_nodes_failover: summary differs: ['trace_digest']; trace_digest: oracle=a098b1221dbd0c0cf36e99ec333dea610f06e9a18e770ae306ea91620f73b1ac candidate=931b420572d38793f5f3769037420fdb556b6eab7a2bdf959abd4fb637ae91b6
+    hidden fail: h12_partition_churn: summary differs: ['trace_digest']; trace_digest: oracle=59ac403ebf01bf7411540839a779c17d8e858c37b082966b31b5685568c4a1b7 candidate=4410d46d9469aeb34f2e759b28ad4014df9049d4cf9e92e3a75c116fceaf7817
+    hidden fail: r930001: summary differs: ['final_states', 'trace_digest']; trace_digest: oracle=29f959c513efd7ade7a0366a13e0bd07ac17bf7322f14208924f95aa4ee497f3 candidate=7d743aa0647ccef29bd9924be48dd89b26c6f95f86406bfd334458aab7b602bb
+    hidden fail: r930003: summary differs: ['trace_digest']; trace_digest: oracle=2f3f6dd031b59fdcfcc7b7b33e62cdde9a5849a1962ac3346830f94f66306ce3 candidate=6cbe8ff19bb39be0286cc1ad216247f090eb887d50eb027161ad2e3045011ab8

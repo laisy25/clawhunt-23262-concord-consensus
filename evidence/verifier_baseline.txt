@@ -1,0 +1,11 @@
+verifier on baseline: score=55.0 resolved=False reward=0
+blocking={'correctness': True, 'performance': False, 'scope': True, 'test_quality': False}
+scores={'code_quality': 10.0, 'conventions': 5.0, 'correctness': 35.0, 'performance': 0.0, 'scope': 5.0, 'test_quality': 0.0}
+
+scope: PASS (protected=8, extra=0, imports=0)
+public tests: PASS (20 passed, 2.756s)
+hidden cases: PASS (18/18, installs=7, snapshots=203)
+performance: FAIL (speedup=0.984x median=8.2322s scaling=12.318x outputs_ok=True)
+code quality: 10.0/10 | conventions: 5.0/5
+test quality: FAIL (0 tests, 0 asserts, faults 0/3)
+TOTAL: 55.00/100 | resolved=False | reward=0

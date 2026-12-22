@@ -1,0 +1,1 @@
+score=100.0 resolved=True reward=1 blocking={'correctness': True, 'performance': True, 'scope': True, 'test_quality': True} speedup=12.718 median=0.607 scaling=3.236 tests=8/130 faults=3/3
